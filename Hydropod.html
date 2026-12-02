@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <title>quinnmair.com</title>
+    <link rel="stylesheet" href="stylesheetV2.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="HDRHeadshot.jpg">
+</head>
+
+<body>
+    <!--Header-->
+    <div class="header" id="homepageHeader">
+        <h5>Quinn Mair</h5>
+        <div class="bannerButtons">
+            <a href="index.html" class="navLink">About</a>
+            <a href="projectspage.html" class="navLink">Projects</a>
+            <a href="contactlinks.html" class="navLink">Contact</a>    
+        </div>
+    </div>
+    
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+          <div class="hero-text">
+            <p class="eyebrow">Product Design · Power Electronics</p>
+            <h1>Hydropod: Portable Hydroelectric Generator</h1>
+            <p class="subtitle">
+              A personal partially submerged generator system designed to charge mobile phones from natural water sources.
+            </p>
+    
+            <!-- TEAM MEMBERS -->
+            <div class="team-members">
+              <p class="team-label">Team Members</p>
+              <ul class="team-list">
+                <li>Quinn Mair</li>
+                <li>Max Tobin</li>
+                <li>Emma Buchko</li>
+                <li>Noah Ewig</li>
+                <li>Evan Proctor</li>
+              </ul>
+            </div>
+
+            <div class="tags">
+              <span>PCB Design & Layout (Altium)</span>
+              <span>Design for Manufacturability</span>
+              <span>Circuit Design</span>
+            </div>
+          </div>
+    
+          <!-- ADD PHOTO: hero image (demo setup / finished prototype) -->
+          <img src="HydropodHero.png" alt="Hydropod demo setup" class="hero-image" />
+        </section>
+
+
+        <!-- OVERVIEW -->
+    
+        <section class="section">
+          <h2>Overview</h2>
+          <p class="projectAbstractText">
+            When backpacking and traveling, outdoor adventurers often spend days away from a reliable power source, 
+            and solar panels don't work well under tree cover, at night, or in bad weather. Our produect design team set out to 
+            build Hydropod, a portable hydroelectric charger that turns natural stream flow into power to charge phones and 
+            other small devices.
+          </p>
+          <p class="projectAbstractText">
+            A small water turbine spins a brushless DC motor, which functions as a three-phase generator. A Schottky bridge 
+            rectifier converts that output from AC to DC. A TI BQ25690 buck-boost charger then uses maximum power point tracking 
+            (MPPT) to charge a single Li-ion cell. The battery feeds a 5 V regulator that powers a standard USB-A port, so a 
+            device can charge from stored energy even when the turbine isn't spinning.
+          </p>
+          <p class="projectAbstractText">
+            I worked with the team's other electrical engineer to develop the system, and owned the power electronics on both sides 
+            of the MPPT board. The rectifier was designed and laid out in Altium designer and fabricated on campus using a single-sided PCB 
+            mill. The output stage was assembled on a solderable breadboard, combining the USB output stage and charge controller into a single footprint. 
+          </p>
+        </section>
+
+
+        <!-- KEY SPECS -->
+    
+        <section class="section">
+          <h2>Key Specifications</h2>
+    
+          <div class="results-grid">
+            <div class="result-card">
+              <h3>[SPEC]</h3>
+              <p>[ADD TEXT: e.g. maximum motor output voltage]</p>
+            </div>
+            <div class="result-card">
+              <h3>[SPEC]</h3>
+              <p>[ADD TEXT: e.g. battery charge current]</p>
+            </div>
+            <div class="result-card">
+              <h3>[SPEC]</h3>
+              <p>[ADD TEXT: e.g. regulated USB output]</p>
+            </div>
+            <div class="result-card">
+              <h3>[SPEC]</h3>
+              <p>[ADD TEXT: e.g. estimated energy collected overnight]</p>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- TECHNICAL DEEP DIVE -->
+    
+        <section class="section">
+            <h2>Technical Deep Dive</h2>
+          
+            <div class="deep-dive">
+          
+              <!-- BLOCK 1: MECHANICAL -->
+          
+              <div class="deep-dive-block">
+                <div class="deep-dive-text">
+                  <h3>Mechanical Assembly</h3>
+
+                  <!-- ADD PHOTO: exploded / assembled view -->
+                  <figure class="wrapped-figure">
+                    <img src="HydropodAssembly.png" alt="Hydropod mechanical assembly" />
+                    <figcaption>
+                      [ADD CAPTION]
+                    </figcaption>
+                  </figure>
+          
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: Turbine, rotor cage, shaft coupling, housing, and motor - how they fit together and why.]
+                  </p>
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: Optional second paragraph - design decisions, materials, iterations.]
+                  </p>
+          
+                  <div class="highlight-box">
+                    <h4>Key Features</h4>
+                    <ul class="feature-list">
+                      <li>[FEATURE]</li>
+                      <li>[FEATURE]</li>
+                      <li>[FEATURE]</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+          
+              <!-- BLOCK 2: AC TO DC -->
+          
+              <div class="deep-dive-block reverse">
+                <div class="deep-dive-text">
+                  <h3>Rectification: Three-Phase AC to DC</h3>
+
+                  <!-- ADD PHOTO: rectifier schematic or prototype board.
+                       Clicking the image opens the full-size file. -->
+                  <figure class="wrapped-figure left">
+                    <a href="HydropodRectifier.png" target="_blank" rel="noopener">
+                      <img src="HydropodRectifier.png" alt="Rectifier schematic" />
+                    </a>
+                    <figcaption>
+                      [ADD CAPTION] (click to enlarge)
+                    </figcaption>
+                  </figure>
+          
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: How the motor output is rectified and smoothed.]
+                  </p>
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: Optional second paragraph - component choices, testing results.]
+                  </p>
+          
+                  <div class="highlight-box">
+                    <h4>Key Features</h4>
+                    <ul class="feature-list">
+                      <li>[FEATURE]</li>
+                      <li>[FEATURE]</li>
+                      <li>[FEATURE]</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BLOCK 3: CHARGING + I2C -->
+          
+              <div class="deep-dive-block">
+                <div class="deep-dive-text">
+                  <h3>Battery Charging and Supervision</h3>
+
+                  <!-- ADD PHOTO: charger diagram, firmware screenshot, or board -->
+                  <figure class="wrapped-figure">
+                    <img src="HydropodCharger.png" alt="Battery charging circuit" />
+                    <figcaption>
+                      [ADD CAPTION]
+                    </figcaption>
+                  </figure>
+          
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: The charge controller and how it is configured.]
+                  </p>
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: Microcontroller supervision over I²C - what the firmware monitors and how it handles faults.]
+                  </p>
+          
+                  <div class="highlight-box">
+                    <h4>Key Features</h4>
+                    <ul class="feature-list">
+                      <li>[FEATURE]</li>
+                      <li>[FEATURE]</li>
+                      <li>[FEATURE]</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BLOCK 4: USB OUTPUT -->
+          
+              <div class="deep-dive-block reverse">
+                <div class="deep-dive-text">
+                  <h3>Battery to USB Output</h3>
+
+                  <!-- ADD PHOTO: boost converter / phone charging -->
+                  <figure class="wrapped-figure left">
+                    <img src="HydropodUSB.png" alt="USB output stage" />
+                    <figcaption>
+                      [ADD CAPTION]
+                    </figcaption>
+                  </figure>
+          
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: The power path from battery to a steady USB output.]
+                  </p>
+          
+                  <div class="highlight-box">
+                    <h4>Key Features</h4>
+                    <ul class="feature-list">
+                      <li>[FEATURE]</li>
+                      <li>[FEATURE]</li>
+                      <li>[FEATURE]</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BLOCK 5: FEASIBILITY -->
+          
+              <div class="deep-dive-block">
+                <div class="deep-dive-text">
+                  <h3>Theoretical Feasibility</h3>
+          
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: The question the model answers and the approach.]
+                  </p>
+
+                  <!-- Equations: one line per <p>. Use <sub>, <sup>, η, ρ etc. -->
+                  <div class="equation-box">
+                    <p>[EQUATION: e.g. A = πr²]</p>
+                    <p>[EQUATION: e.g. P<sub>water</sub> = ½ ρ A v³]</p>
+                    <p>[EQUATION: e.g. P<sub>elec</sub> = η<sub>turbine</sub> η<sub>elec</sub> P<sub>water</sub>]</p>
+                  </div>
+          
+                  <p class="techDeepDiveJustify">
+                    [ADD TEXT: Assumptions, result, and what it means for the design.]
+                  </p>
+          
+                  <div class="highlight-box">
+                    <h4>Key Assumptions</h4>
+                    <ul class="feature-list">
+                      <li>[ASSUMPTION]</li>
+                      <li>[ASSUMPTION]</li>
+                      <li>[ASSUMPTION]</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          
+        <!-- PHOTO GALLERY -->
+
+        <section class="section">
+        <h2>Photo Gallery</h2>
+
+        <div class="gallery">
+
+            <!-- ADD PHOTO -->
+            <figure class="gallery-item">
+            <img src="HydropodGallery1.png" alt="Hydropod prototype" />
+            <figcaption>
+                [ADD CAPTION]
+            </figcaption>
+            </figure>
+
+            <!-- ADD PHOTO -->
+            <figure class="gallery-item">
+            <img src="HydropodGallery2.png" alt="Hydropod testing" />
+            <figcaption>
+                [ADD CAPTION]
+            </figcaption>
+            </figure>
+
+            <!-- ADD PHOTO: team photo -->
+            <figure class="gallery-item">
+            <img src="HydropodTeam.png" alt="Hydropod team" />
+            <figcaption>
+                [ADD CAPTION]
+            </figcaption>
+            </figure>
+
+        </div>
+        </section>
+
+      </main>
+
+</body>
+
+
+</html>
