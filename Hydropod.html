@@ -87,20 +87,20 @@
     
           <div class="results-grid">
             <div class="result-card">
-              <h3>[SPEC]</h3>
-              <p>[ADD TEXT: e.g. maximum motor output voltage]</p>
+              <h3>9 V</h3>
+              <p>Raw BLDC generated voltage</p>
             </div>
             <div class="result-card">
-              <h3>[SPEC]</h3>
-              <p>[ADD TEXT: e.g. battery charge current]</p>
+              <h3>2.5 W</h3>
+              <p>USB charging supply</p>
             </div>
             <div class="result-card">
-              <h3>[SPEC]</h3>
-              <p>[ADD TEXT: e.g. regulated USB output]</p>
+              <h3>1.5 Total Charges</h3>
+              <p>The fully charged system can charge an iphone 1.5 times</p>
             </div>
             <div class="result-card">
-              <h3>[SPEC]</h3>
-              <p>[ADD TEXT: e.g. estimated energy collected overnight]</p>
+              <h3>~10 Hour Charging Time</h3>
+              <p>Roughly ten hours to full charge in typical mountain streams</p>
             </div>
           </div>
         </section>
@@ -121,25 +121,32 @@
 
                   <!-- ADD PHOTO: exploded / assembled view -->
                   <figure class="wrapped-figure">
-                    <img src="HydropodAssembly.png" alt="Hydropod mechanical assembly" />
+                    <img src="hydropodShowcase.jpg" alt="Hydropod mechanical assembly at product showcase" />
                     <figcaption>
-                      [ADD CAPTION]
+                      Full prototype assembly featuring turbine, electronics box, and actively charging phone.
                     </figcaption>
                   </figure>
           
                   <p class="techDeepDiveJustify">
-                    [ADD TEXT: Turbine, rotor cage, shaft coupling, housing, and motor - how they fit together and why.]
+                    The mechanical system turns moving water into fast, steady shaft rotation for the generator. The axial turbine 
+                    sits in the stream current and directly drives the motor output shaft via a coupling, providing roughly 300-400 RPM. 
+                    The brushless DC motor sits in a waterproof housing positioned directly behind the turbine, and the entire system is 
+                    designed to be modularly disassembled to easily fit in backpacks or small watercraft. The turbine and motor housing are 
+                    anchored by a mesh bag of river stones placed upstream of the turbine to hold it against the current. When not in use, the 
+                    mesh bag doubles as a storage bag for the turbine system.
                   </p>
                   <p class="techDeepDiveJustify">
-                    [ADD TEXT: Optional second paragraph - design decisions, materials, iterations.]
+                    Outside of the water, the second component of the mechanical system is a box housing the rest of the electrical system. 
+                    Here, the AC signals from the 90 KV BLDC motor are converted to DC before entering the charging system.
+                    Modeled as a see-through prototype in the photo right, the box was designed to fit easily in the sides of packs and can 
+                    be disconnected from the turbine for transport.
                   </p>
           
                   <div class="highlight-box">
                     <h4>Key Features</h4>
                     <ul class="feature-list">
-                      <li>[FEATURE]</li>
-                      <li>[FEATURE]</li>
-                      <li>[FEATURE]</li>
+                      <li>Modular</li>
+                      <li>Lightweight</li>
                     </ul>
                   </div>
                 </div>
@@ -152,65 +159,37 @@
                   <h3>Rectification: Three-Phase AC to DC</h3>
 
                   <!-- ADD PHOTO: rectifier schematic or prototype board.
-                       Clicking the image opens the full-size file. -->
+                        -->
                   <figure class="wrapped-figure left">
-                    <a href="HydropodRectifier.png" target="_blank" rel="noopener">
-                      <img src="HydropodRectifier.png" alt="Rectifier schematic" />
-                    </a>
+                    <img src="HydropodRectifier.png" alt="Rectifier schematic" />
                     <figcaption>
-                      [ADD CAPTION] (click to enlarge)
+                      Altium rendering of rectifier PCB featuring six diodes and a capacitor.
                     </figcaption>
                   </figure>
           
                   <p class="techDeepDiveJustify">
-                    [ADD TEXT: How the motor output is rectified and smoothed.]
+                    The rectifier converts the generator's three-phase AC output into DC for the battery charger. 
+                    I built the bridge from six SB530 Schottky diodes, which drop about 0.7 V across the bridge compared with roughly 
+                    1.5 V for standard silicon diodes. That difference keeps the output above the charger's roughly 2.9 V minimum input 
+                    for the MPPT charging board at our expected turbine speeds. A bulk electrolytic capacitor smooths the rectified output 
+                    before it goes to the charger.
                   </p>
                   <p class="techDeepDiveJustify">
-                    [ADD TEXT: Optional second paragraph - component choices, testing results.]
+                    I designed the PCB in Altium Designer, and it was milled in-house on an LPKF circuit board plotter. Every via on 
+                    the mill has to be set by hand with a rivet, so I designed the board to be single-sided and fully through-hole, 
+                    with all routing on the bottom layer, which removed the need for vias altogether. The 62 x 58 mm board uses 1.5 mm 
+                    power traces for current capacity and four M2 mounting holes so it can be mounted inside the enclosure. 
                   </p>
           
                   <div class="highlight-box">
                     <h4>Key Features</h4>
                     <ul class="feature-list">
-                      <li>[FEATURE]</li>
-                      <li>[FEATURE]</li>
-                      <li>[FEATURE]</li>
+                      <li>Low diode drop</li>
+                      <li>Via-free layout</li>
                     </ul>
                   </div>
                 </div>
-              </div>
-
-              <!-- BLOCK 3: CHARGING + I2C -->
-          
-              <div class="deep-dive-block">
-                <div class="deep-dive-text">
-                  <h3>Battery Charging and Supervision</h3>
-
-                  <!-- ADD PHOTO: charger diagram, firmware screenshot, or board -->
-                  <figure class="wrapped-figure">
-                    <img src="HydropodCharger.png" alt="Battery charging circuit" />
-                    <figcaption>
-                      [ADD CAPTION]
-                    </figcaption>
-                  </figure>
-          
-                  <p class="techDeepDiveJustify">
-                    [ADD TEXT: The charge controller and how it is configured.]
-                  </p>
-                  <p class="techDeepDiveJustify">
-                    [ADD TEXT: Microcontroller supervision over I²C - what the firmware monitors and how it handles faults.]
-                  </p>
-          
-                  <div class="highlight-box">
-                    <h4>Key Features</h4>
-                    <ul class="feature-list">
-                      <li>[FEATURE]</li>
-                      <li>[FEATURE]</li>
-                      <li>[FEATURE]</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              </div>        
 
               <!-- BLOCK 4: USB OUTPUT -->
           
@@ -220,58 +199,29 @@
 
                   <!-- ADD PHOTO: boost converter / phone charging -->
                   <figure class="wrapped-figure left">
-                    <img src="HydropodUSB.png" alt="USB output stage" />
+                    <img src="HydropodChargingSystem.jpeg" alt="Battery, MPPT board, voltage regulator, and AT Tiny microcontroller" />
                     <figcaption>
-                      [ADD CAPTION]
+                      Battery, MPPT board, voltage regulator, and AT Tiny microcontroller.
                     </figcaption>
                   </figure>
           
                   <p class="techDeepDiveJustify">
-                    [ADD TEXT: The power path from battery to a steady USB output.]
+                    The USB output stage turns the battery's 3.0-4.2 V into a steady 5 V to charge phones. 
+                    Power comes from the charger's system output rather than straight from the cell, so the USB port keeps working 
+                    while the battery is charging. From there it passes through a toggle switch to a Pololu S7V7F5 step-up/step-down 
+                    regulator, which holds a regulated 5 V across the battery's whole voltage range. A 100 µF capacitor smooths 
+                    the output before it reaches a standard USB-A port, which supplies phones at about 500 mA.
                   </p>
           
                   <div class="highlight-box">
                     <h4>Key Features</h4>
                     <ul class="feature-list">
-                      <li>[FEATURE]</li>
-                      <li>[FEATURE]</li>
-                      <li>[FEATURE]</li>
+                      <li>Steady 5V output</li>
+                      <li>Balances battery and generator power</li>
                     </ul>
                   </div>
                 </div>
-              </div>
-
-              <!-- BLOCK 5: FEASIBILITY -->
-          
-              <div class="deep-dive-block">
-                <div class="deep-dive-text">
-                  <h3>Theoretical Feasibility</h3>
-          
-                  <p class="techDeepDiveJustify">
-                    [ADD TEXT: The question the model answers and the approach.]
-                  </p>
-
-                  <!-- Equations: one line per <p>. Use <sub>, <sup>, η, ρ etc. -->
-                  <div class="equation-box">
-                    <p>[EQUATION: e.g. A = πr²]</p>
-                    <p>[EQUATION: e.g. P<sub>water</sub> = ½ ρ A v³]</p>
-                    <p>[EQUATION: e.g. P<sub>elec</sub> = η<sub>turbine</sub> η<sub>elec</sub> P<sub>water</sub>]</p>
-                  </div>
-          
-                  <p class="techDeepDiveJustify">
-                    [ADD TEXT: Assumptions, result, and what it means for the design.]
-                  </p>
-          
-                  <div class="highlight-box">
-                    <h4>Key Assumptions</h4>
-                    <ul class="feature-list">
-                      <li>[ASSUMPTION]</li>
-                      <li>[ASSUMPTION]</li>
-                      <li>[ASSUMPTION]</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              </div>        
 
             </div>
           </section>
@@ -286,25 +236,25 @@
 
             <!-- ADD PHOTO -->
             <figure class="gallery-item">
-            <img src="HydropodGallery1.png" alt="Hydropod prototype" />
+            <img src="HydropodSchematic.png" alt="Rectifier Schematic" />
             <figcaption>
-                [ADD CAPTION]
+                Altium schematic for the rectifier PCB.
             </figcaption>
             </figure>
 
             <!-- ADD PHOTO -->
             <figure class="gallery-item">
-            <img src="HydropodGallery2.png" alt="Hydropod testing" />
+            <img src="HydropodElectrical.jpeg" alt="Full electronics box" />
             <figcaption>
-                [ADD CAPTION]
+                Fully assembled electrical system.
             </figcaption>
             </figure>
 
             <!-- ADD PHOTO: team photo -->
             <figure class="gallery-item">
-            <img src="HydropodTeam.png" alt="Hydropod team" />
+            <img src="HydropodTeam.jpeg" alt="Hydropod team" />
             <figcaption>
-                [ADD CAPTION]
+                Hydropod team at the design showcase.
             </figcaption>
             </figure>
 
